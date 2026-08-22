@@ -1,0 +1,39 @@
+name: Publish The Current
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get site files
+        uses: actions/checkout@v6
+      - name: Prepare public site
+        run: |
+          mkdir _site
+          cp index.html article.html styles.css script.js article.js newsroom.js articles-data.js _site/
+          touch _site/.nojekyll
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Current — an independent local newspaper demo.">
+  <title>The Current — Independent News</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="wrap utility-inner">
+        <p id="current-date">Saturday, 22 August 2026</p>
+        <div class="utility-links" aria-label="Utility navigation">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-bar">
+      <div class="wrap brand-inner">
+        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+          <span class="sr-only">Open menu</span>
+        </button>
+        <a class="brand" href="#top" aria-label="The Current home">
+          <span class="brand-kicker">Independent journalism</span>
+          <span class="brand-name">The Current<span class="brand-dot">.</span></span>
+        </a>
+        <div class="brand-actions">
+          <button class="search-button" id="search-button" type="button" aria-expanded="false" aria-controls="search-panel">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <div class="wrap nav-scroll">
+        <a class="active" href="#top" data-filter="all">Home</a>
+        <a href="#stories" data-filter="world">World</a>
+        <a href="#stories" data-filter="politics">Politics</a>
+        <a href="#stories" data-filter="opinion">Opinion</a>
+      </div>
+    </nav>
+
+    <div class="search-panel" id="search-panel" hidden>
+      <form class="wrap search-form" id="search-form" role="search">
+        <label for="search-input">Search The Current</label>
+        <div class="search-row">
+          <input id="search-input" type="search" placeholder="Search headlines and topics…" autocomplete="off">
+          <button type="submit">Search</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="wrap lead-section" id="top">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Top stories</p>
+          <h1>News that moves with the world.</h1>
+        </div>
+        <p class="section-intro">Independent reporting, sharp analysis and ideas for a changing planet.</p>
+      </header>
+
+      <div class="lead-grid">
+        <article class="story-card lead-story" data-category="climate world">
+          <a class="story-image hero-image image-city" href="#article" aria-label="Read: A new blueprint for the cities of tomorrow">
+            <span class="image-label">Photo essay</span>
+          </a>
+          <div class="story-copy">
+            <p class="tag">Climate</p>
+            <h2><a href="#article">A new blueprint for the cities of tomorrow</a></h2>
+            <p>From shaded streets to restored wetlands, planners are rethinking how urban life can thrive in a warmer world.</p>
+            <div class="byline"><span class="avatar avatar-rose" aria-hidden="true">AM</span><span>By Amara Mensah<br><time datetime="2026-08-22T08:15">2 hours ago</time></span></div>
+          </div>
+        </article>
+
+        <div class="lead-stack">
+          <article class="story-card compact-card" data-category="politics world">
+            <div class="story-copy">
+              <p class="tag tag-gold">Politics</p>
+              <h3><a href="#article">Coalition talks enter decisive weekend after late breakthrough</a></h3>
+              <p>Negotiators say common ground is emerging on housing and public investment.</p>
+              <p class="meta">35 minutes ago · 6 min read</p>
+            </div>
+          </article>
+          <article class="story-card compact-card" data-category="science climate">
+            <a class="story-thumb image-ocean" href="#article" aria-label="Read: The deep ocean is revealing its secrets"></a>
+            <div class="story-copy">
+              <p class="tag tag-blue">Science</p>
+              <h3><a href="#article">The deep ocean is revealing its secrets, one signal at a time</a></h3>
+              <p class="meta">1 hour ago · 4 min read</p>
+            </div>
+          </article>
+          <article class="story-card compact-card opinion-card" data-category="opinion">
+            <div class="quote-mark">“</div>
+            <div class="story-copy">
+              <p class="tag tag-pink">Opinion</p>
+              <h3><a href="#article">Progress begins when we stop mistaking speed for direction</a></h3>
+              <p class="meta">Leila Chen, columnist</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="latest-section" id="stories">
+      <div class="wrap">
+        <div class="section-title-row">
+          <h2>Latest</h2>
+          <div class="filter-status" id="filter-status" aria-live="polite">Showing all stories</div>
+        </div>
+
+        <div class="latest-grid" id="story-grid">
+          <article class="story-card latest-card" data-category="world politics">
+            <a class="story-image image-assembly" href="#article" aria-label="Read the story"></a>
+            <div class="story-copy">
+              <p class="tag tag-gold">World</p>
+              <h3><a href="#article">Regional summit opens with trade and security high on the agenda</a></h3>
+              <p>Leaders arrive with a crowded list of challenges and a fresh push for cooperation.</p>
+              <p class="meta">12 minutes ago · By Rafael Ortiz</p>
+            </div>
+          </article>
+
+          <article class="story-card latest-card" data-category="culture">
+            <a class="story-image image-gallery" href="#article" aria-label="Read the story"></a>
+            <div class="story-copy">
+              <p class="tag tag-purple">Culture</p>
+              <h3><a href="#article">The small galleries changing how a generation sees art</a></h3>
+              <p>In overlooked spaces, curators are building ambitious programs with global reach.</p>
+              <p class="meta">48 minutes ago · By Noor Patel</p>
+            </div>
+          </article>
+
+          <article class="story-card latest-card" data-category="sport">
+            <a class="story-image image-track" href="#article" aria-label="Read the story"></a>
+            <div class="story-copy">
+              <p class="tag tag-green">Sport</p>
+              <h3><a href="#article">The final lap: a season defined by risk, resilience and one last race</a></h3>
+              <p>Everything is still to play for as the championship reaches its dramatic finale.</p>
+              <p class="meta">1 hour ago · By Isaac Cole</p>
+            </div>
+          </article>
+
+          <article class="story-card latest-card text-card" data-category="politics">
+            <div class="story-copy">
+              <p class="tag tag-gold">Politics</p>
+              <h3><a href="#article">What the new housing bill could mean for renters</a></h3>
+              <p>Five key provisions—and the questions lawmakers have yet to answer.</p>
+              <p class="meta">2 hours ago · Explainer</p>
+            </div>
+          </article>
+
+          <article class="story-card latest-card text-card" data-category="science climate">
+            <div class="story-copy">
+              <p class="tag tag-blue">Science</p>
+              <h3><a href="#article">Researchers turn to ancient seeds to protect future harvests</a></h3>
+              <p>A living archive may hold clues to crops that can withstand a changing climate.</p>
+              <p class="meta">3 hours ago · By Eva Marin</p>
+            </div>
+          </article>
+
+          <article class="story-card latest-card text-card" data-category="culture opinion">
+            <div class="story-copy">
+              <p class="tag tag-purple">Books</p>
+              <h3><a href="#article">Five remarkable novels to carry into the long weekend</a></h3>
+              <p>Stories of memory, migration and second chances selected by our critics.</p>
+              <p class="meta">4 hours ago · Review</p>
+            </div>
+          </article>
+        </div>
+        <button class="load-more" id="load-more" type="button">Load more stories</button>
+      </div>
+    </section>
+
+    <section class="opinion-section">
+      <div class="wrap">
+        <div class="section-title-row light-title"><h2>Ideas &amp; opinion</h2><a href="#opinion">View all opinion →</a></div>
+        <div class="opinion-grid">
+          <article>
+            <span class="avatar avatar-gold" aria-hidden="true">JN</span>
+            <p class="tag tag-pale">The long view</p>
+            <h3><a href="#article">The case for optimism is stronger than the headlines suggest</a></h3>
+            <p class="opinion-author">Jonah Nwosu</p>
+          </article>
+          <article>
+            <span class="avatar avatar-blue" aria-hidden="true">SK</span>
+            <p class="tag tag-pale">Technology</p>
+            <h3><a href="#article">We should ask what our tools are for—not only what they can do</a></h3>
+            <p class="opinion-author">Sofia Karim</p>
+          </article>
+          <article>
+            <span class="avatar avatar-rose" aria-hidden="true">MO</span>
+            <p class="tag tag-pale">Cities</p>
+            <h3><a href="#article">A better public square is hiding in plain sight</a></h3>
+            <p class="opinion-author">Maya Okafor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="support">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-brand">The Current<span>.</span></div>
+        <p>Independent journalism for curious people.</p>
+      </div>
+      <div><h2>Explore</h2><a href="#stories">Latest</a><a href="#opinion">Opinion</a></div>
+      <div><h2>Support</h2><p>Good reporting takes time. Help keep it open to everyone.</p><a class="footer-support" href="#donate">Contribute</a></div>
+    </div>
+    <div class="wrap footer-bottom"><p>© <span id="year">2026</span> The Current.</p><div><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div></div>
+  </footer>
+
+  <script src="articles-data.js"></script>
+  <script src="newsroom.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

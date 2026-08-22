@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article Management — The Current</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html">The Current<span>.</span></a>
+    <nav aria-label="Editorial tools"><a href="builder.html">Article builder</a><a class="active" href="management.html">Management</a><a href="index.html">View site ↗</a></nav>
+  </header>
+  <main class="admin-main">
+    <div class="admin-title-row">
+      <div><p class="admin-eyebrow">Editorial desk</p><h1>Article management</h1></div>
+      <a class="primary-action action-link" href="builder.html">＋ New article</a>
+    </div>
+    <p id="management-message" class="management-message" aria-live="polite"></p>
+    <section class="stats-grid" id="stats-grid"></section>
+    <section class="calendar-card">
+      <div class="calendar-header">
+        <div><p class="admin-eyebrow">Publishing calendar</p><h2 id="calendar-month"></h2></div>
+        <div><button id="prev-month" type="button" aria-label="Previous month">←</button><button id="today-month" type="button">Today</button><button id="next-month" type="button" aria-label="Next month">→</button></div>
+      </div>
+      <div class="calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <p class="calendar-note">Select a day to filter the table. Dots show the number of articles going live.</p>
+    </section>
+    <section class="article-table-card">
+      <div class="table-tools">
+        <div><p class="admin-eyebrow">All content</p><h2>Articles</h2></div>
+        <div class="table-filters"><input id="table-search" type="search" placeholder="Search articles…"><select id="status-filter"><option value="all">All statuses</option><option>Live</option><option>Scheduled</option><option>Draft</option><option>Offline</option></select><button id="clear-date" type="button" hidden>Clear date</button></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Article</th><th>Type</th><th>Categories</th><th>Go live</th><th>Go offline</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="article-rows"></tbody>
+        </table>
+      </div>
+      <p id="table-empty" class="table-empty" hidden>No articles match these filters.</p>
+    </section>
+  </main>
+  <script src="articles-data.js"></script>
+  <script src="newsroom.js"></script>
+  <script src="management.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article Builder — The Current</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="admin-brand" href="index.html">The Current<span>.</span></a>
+    <nav aria-label="Editorial tools"><a class="active" href="builder.html">Article builder</a><a href="management.html">Management</a><a href="index.html">View site ↗</a></nav>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-title-row">
+      <div><p class="admin-eyebrow">Editorial desk</p><h1 id="page-title">Create an article</h1></div>
+      <p id="save-state" class="save-state" aria-live="polite">New article</p>
+    </div>
+
+    <form id="article-form" class="builder-layout">
+      <section class="editor-column">
+        <div class="field">
+          <label for="title">Headline</label>
+          <textarea id="title" rows="2" maxlength="180" placeholder="Write a clear, compelling headline" required></textarea>
+          <span class="counter"><span id="title-count">0</span>/180</span>
+        </div>
+        <div class="field">
+          <label for="dek">Standfirst</label>
+          <textarea id="dek" rows="3" maxlength="320" placeholder="Summarize the story in one or two sentences"></textarea>
+        </div>
+        <div class="field">
+          <div class="field-label-row"><label id="body-label">Article body</label><span>Images can be placed between paragraphs</span></div>
+          <div class="editor-toolbar" role="toolbar" aria-label="Article formatting">
+            <button type="button" data-command="bold" aria-label="Bold"><strong>B</strong></button>
+            <button type="button" data-command="italic" aria-label="Italic"><em>I</em></button>
+            <button type="button" data-command="formatBlock" data-value="h2">Heading</button>
+            <button type="button" data-command="formatBlock" data-value="blockquote">Quote</button>
+            <button type="button" id="link-button">Link</button>
+            <button type="button" id="image-button" class="insert-image">＋ Insert image</button>
+            <input id="image-input" type="file" accept="image/*" hidden>
+          </div>
+          <div id="body-editor" class="body-editor" contenteditable="true" role="textbox" aria-labelledby="body-label" aria-multiline="true" data-placeholder="Start writing your article…"></div>
+          <p class="editor-hint">Tip: click where you want an image, then choose “Insert image.” Images are resized before being stored.</p>
+        </div>
+      </section>
+
+      <aside class="settings-column">
+        <section class="settings-card">
+          <h2>Article details</h2>
+          <div class="field"><label for="author">Author</label><input id="author" type="text" placeholder="Writer's name" required></div>
+          <div class="field"><label for="type">Article type</label><select id="type"></select></div>
+          <fieldset class="field category-field">
+            <legend>Categories <span>Choose up to 5</span></legend>
+            <div id="category-options" class="category-options"></div>
+            <p id="category-warning" class="field-warning" aria-live="polite"></p>
+          </fieldset>
+        </section>
+        <section class="settings-card">
+          <h2>Publishing schedule</h2>
+          <p class="settings-note">Leave “Go live” empty to publish immediately when you submit.</p>
+          <div class="field"><label for="live-at">Go live</label><input id="live-at" type="datetime-local"></div>
+          <div class="field"><label for="offline-at">Go offline <span>Optional</span></label><input id="offline-at" type="datetime-local"></div>
+          <p id="schedule-warning" class="field-warning" aria-live="polite"></p>
+        </section>
+        <div class="builder-actions">
+          <button class="secondary-action" id="save-draft" type="button">Save draft</button>
+          <button class="primary-action" type="submit">Submit article</button>
+        </div>
+        <p class="submit-note">Submitting places the article at the top when it goes live. The homepage shows 25 stories per page.</p>
+      </aside>
+    </form>
+  </main>
+  <script src="articles-data.js"></script>
+  <script src="newsroom.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>
